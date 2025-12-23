@@ -1,6 +1,6 @@
 const mongoose = require('mongoose');
 
-const TaskSchema = new mongoose.Schema({
+const taskSchema = new mongoose.Schema({
   user: {
     type: mongoose.Schema.Types.ObjectId,
     ref: 'User',
@@ -8,19 +8,15 @@ const TaskSchema = new mongoose.Schema({
   },
   title: {
     type: String,
-    required: [true, 'Title is required'],
-    trim: true,
-    maxlength: [100, 'Title cannot be more than 100 characters']
+    required: true
   },
   description: {
     type: String,
-    trim: true,
-    maxlength: [500, 'Description cannot be more than 500 characters']
+    default: ''
   },
-  status: {
-    type: String,
-    enum: ['todo', 'in-progress', 'completed'],
-    default: 'todo'
+  completed: {
+    type: Boolean,
+    default: false
   },
   priority: {
     type: String,
@@ -30,12 +26,41 @@ const TaskSchema = new mongoose.Schema({
   dueDate: {
     type: Date
   },
-  tags: [{
+  // ✅ NEW: Category for your 5 pages
+  category: {
     type: String,
-    trim: true
-  }]
-}, {
-  timestamps: true  // This adds createdAt and updatedAt automatically
-});
+    enum: ['student', 'home', 'business', 'personal', 'fitness', 'general'],
+    default: 'general'
+  },
+  // ✅ NEW: Which specific tool created this
+  toolType: {
+    type: String,
+    enum: [
+      'studyPlanner',
+      'assignmentChecklist',
+      'examCountdown',
+      'groceryList',
+      'cleaningChecklist',
+      'mealPrepList',
+      'meetingNotes',
+      'projectToDo',
+      'expenseList',
+      'moodTracker',
+      'smallJournal',
+      'visionBoard',
+      'waterTracker',
+      'workoutRoutines',
+      'mealCalories',
+      'generalTask'
+    ],
+    default: 'generalTask'
+  },
+  // ✅ NEW: Flexible data storage for different tools
+  toolData: {
+    type: Map,
+    of: mongoose.Schema.Types.Mixed,
+    default: {}
+  }
+}, { timestamps: true });
 
-module.exports = mongoose.model('Task', TaskSchema);
+module.exports = mongoose.model('Task', taskSchema);

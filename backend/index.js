@@ -5,22 +5,25 @@ const helmet = require('helmet');
 const morgan = require('morgan');
 require('dotenv').config();
 
+// Route imports
 const authRoutes = require('./routes/authRoutes');
 const taskRoutes = require('./routes/taskRoutes');
+const timerRoutes = require('./routes/timerRoutes');
+const toolRoutes = require('./routes/toolRoutes');
 
 // Create Express app
 const app = express();
 
 // ==================== MIDDLEWARE ====================
-// Security headers (protects against common attacks)
+// Security headers
 app.use(helmet());
 
-// HTTP request logger (shows requests in console)
+// HTTP request logger
 app.use(morgan('dev'));
 
-// CORS configuration (allows frontend to connect)
+// CORS configuration
 app.use(cors({
-  origin: 'http://localhost:3000', // Your React app will run here
+  origin: 'http://localhost:3000',
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS']
 }));
@@ -37,7 +40,9 @@ app.get('/', (req, res) => {
     status: 'running',
     endpoints: {
       auth: '/api/auth',
-      tasks: '/api/tasks'
+      tasks: '/api/tasks',
+      timer: '/api/timer',
+      tools: '/api/tools'
     }
   });
 });
@@ -51,14 +56,19 @@ app.get('/health', (req, res) => {
   });
 });
 
-// Authentication routes
+// Authentication routes (NO auth middleware needed here)
 app.use('/api/auth', authRoutes);
 
-// Task routes (protected routes)
+// Task routes (will use auth middleware internally)
 app.use('/api/tasks', taskRoutes);
 
+// Timer routes (will use auth middleware internally)
+app.use('/api/timer', timerRoutes);
+
+// Tool routes (will use auth middleware internally)
+app.use('/api/tools', toolRoutes);
+
 // ==================== 404 HANDLER ====================
-// This catches all undefined routes
 app.use('*', (req, res) => {
   res.status(404).json({
     success: false,
@@ -85,14 +95,13 @@ const connectDB = async () => {
       console.log('📊 Morgan logging: ON');
     });
     
-    // Handle server errors
     server.on('error', (error) => {
       console.error('❌ Server error:', error);
     });
     
   } catch (error) {
     console.error('❌ MongoDB connection error:', error);
-    process.exit(1); // Exit with failure
+    process.exit(1);
   }
 };
 

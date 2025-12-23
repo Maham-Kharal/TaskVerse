@@ -118,7 +118,7 @@ const loginUser = async (req, res) => {
 // ==============================
 const getMe = async (req, res) => {
   try {
-    const user = await User.findById(req.userId);
+    const user = await User.findById(req.user.id);
 
     if (!user) {
       return res.status(404).json({
@@ -136,14 +136,13 @@ const getMe = async (req, res) => {
       }
     });
   } catch (error) {
-    console.error('Get profile error:', error);
     res.status(500).json({
       success: false,
-      message: 'Server error',
-      error: error.message
+      message: 'Server error'
     });
   }
 };
+
 
 module.exports = {
   registerUser,

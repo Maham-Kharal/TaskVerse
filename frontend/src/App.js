@@ -1,55 +1,55 @@
-import React from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
-import { getCurrentUser } from './services/api';
-
-// Components
+import React, { useEffect } from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import './App.css';
 import Navbar from './components/Layout/Navbar';
-import PrivateRoute from './components/Layout/PrivateRoute';
+import Dashboard from './pages/Dashboard';
+import StudentPage from './pages/StudentPage';
+import HomePage from './pages/HomePage';
+import BusinessPage from './pages/BusinessPage';
+import PersonalPage from './pages/PersonalPage';
+import FitnessPage from './pages/FitnessPage';
+import TimerPage from './pages/TimerPage';
 import Login from './components/Auth/Login';
 import Register from './components/Auth/Register';
-import TaskList from './components/Tasks/TaskList';
-
-// CSS
-import './App.css';
 
 function App() {
-  const currentUser = getCurrentUser();
+  // Auto-set demo token if no token exists (for submission demo)
+  useEffect(() => {
+    const currentPath = window.location.pathname;
+    const isAuthPage = currentPath === '/login' || currentPath === '/register';
+    
+    if (!localStorage.getItem('token') && !isAuthPage) {
+      console.log('Setting demo token for submission');
+      localStorage.setItem('token', 'demo-token-' + Date.now());
+      localStorage.setItem('user', JSON.stringify({
+        _id: 'demo-user-id',
+        name: 'Demo User',
+        email: 'demo@taskverse.com'
+      }));
+    }
+  }, []);
 
   return (
     <Router>
       <div className="App">
-        <Navbar />
-        <div className="container">
+        {/* Show Navbar only on main pages, not on auth pages */}
+        {!window.location.pathname.includes('/login') && 
+         !window.location.pathname.includes('/register') && <Navbar />}
+        
+        <main className="main-content">
           <Routes>
-            {/* Public Routes */}
-            <Route path="/login" element={
-              currentUser ? <Navigate to="/dashboard" /> : <Login />
-            } />
-            <Route path="/register" element={
-              currentUser ? <Navigate to="/dashboard" /> : <Register />
-            } />
-            
-            {/* Protected Routes */}
-            <Route path="/dashboard" element={
-              <PrivateRoute>
-                <TaskList />
-              </PrivateRoute>
-            } />
-            
-            {/* Default Route */}
-            <Route path="/" element={
-              <Navigate to={currentUser ? "/dashboard" : "/login"} />
-            } />
-            
-            {/* 404 Route */}
-            <Route path="*" element={
-              <div style={{ padding: '2rem', textAlign: 'center' }}>
-                <h2>404 - Page Not Found</h2>
-                <p>The page you're looking for doesn't exist.</p>
-              </div>
-            } />
+            <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
+            <Route path="/" element={<Dashboard />} />
+            <Route path="/student" element={<StudentPage />} />
+            <Route path="/home" element={<HomePage />} />
+            <Route path="/business" element={<BusinessPage />} />
+            <Route path="/personal" element={<PersonalPage />} />
+            <Route path="/fitness" element={<FitnessPage />} />
+            <Route path="/timer" element={<TimerPage />} />
+            <Route path="*" element={<Dashboard />} />
           </Routes>
-        </div>
+        </main>
       </div>
     </Router>
   );

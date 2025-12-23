@@ -7,13 +7,13 @@ const {
   getMe
 } = require('../controllers/authController');
 
-const { protect } = require('../middleware/auth');
+const auth = require('../middleware/auth');
 
 // Public routes
 router.post('/register', registerUser);
 router.post('/login', loginUser);
 
 // Private route
-router.get('/me', protect, getMe);
+router.get('/me', auth, getMe);
 
 module.exports = router;

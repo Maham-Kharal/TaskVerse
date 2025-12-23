@@ -1,22 +1,34 @@
 const express = require('express');
 const router = express.Router();
-const { protect } = require('../middleware/auth');
-const {
-  createTask,
-  getTasks,
-  getTask,
-  updateTask,
-  deleteTask
+
+const { 
+  getTasks, 
+  createTask, 
+  updateTask, 
+  deleteTask,
+  getTasksByCategory,
+  getCategoryStats 
 } = require('../controllers/taskController');
 
-// All routes are protected (require JWT token)
+const auth = require('../middleware/auth');
+
+/* 🔐 Apply auth middleware to ALL routes */
+router.use(auth);
+
+/* 📌 SPECIAL ROUTES (must come FIRST) */
+router.get('/category/:category', getTasksByCategory); 
+// example: /api/tasks/category/business
+
+router.get('/stats/categories', getCategoryStats);    
+// example: /api/tasks/stats/categories
+
+/* 📌 NORMAL CRUD ROUTES */
 router.route('/')
-  .post(protect, createTask)
-  .get(protect, getTasks);
+  .get(getTasks)
+  .post(createTask);
 
 router.route('/:id')
-  .get(protect, getTask)
-  .put(protect, updateTask)
-  .delete(protect, deleteTask);
+  .put(updateTask)
+  .delete(deleteTask);
 
 module.exports = router;
