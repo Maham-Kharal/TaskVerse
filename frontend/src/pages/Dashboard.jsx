@@ -8,7 +8,6 @@ import {
   FaUser,
   FaDumbbell,
   FaClock,
-  FaRobot,
   FaChartLine,
   FaTasks,
   FaCalendarAlt,
@@ -412,11 +411,7 @@ useEffect(() => {
               <h3>Start Timer</h3>
               <p>Focus on your current task</p>
             </Link>
-            <Link to="/ai" className="action-card">
-              <FaRobot className="action-icon" style={{ color: '#4CAF50' }} />
-              <h3>AI Assistant</h3>
-              <p>Get help with your tasks</p>
-            </Link>
+           
             <Link to="/student" className="action-card">
               <FaUserGraduate className="action-icon" style={{ color: '#2196F3' }} />
               <h3>Add Task</h3>

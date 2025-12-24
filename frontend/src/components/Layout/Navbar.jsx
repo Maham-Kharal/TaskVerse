@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { NavLink, useNavigate ,Link } from 'react-router-dom';
+import { NavLink, useNavigate  } from 'react-router-dom';
 import './Navbar.css';
 
 import {
@@ -10,7 +10,6 @@ import {
   FaUser,
   FaDumbbell,
   FaClock,
-  FaRobot,
   FaBars,
   FaTimes,
   FaCaretDown,
@@ -35,16 +34,9 @@ const Navbar = () => {
   return (
     <nav className="navbar">
       <div className="navbar-brand">
-        <Link to="/">TaskVerse Pro</Link>
+        
       </div>
-      <div className="navbar-links">
-        <Link to="/">Home</Link>
-        <Link to="/student">Student</Link>
-        <Link to="/business">Business</Link>
-        <Link to="/personal">Personal</Link>
-        <Link to="/fitness">Fitness</Link>
-        <Link to="/timer">Timer</Link>
-      </div>
+      
     
       <div className="navbar-container">
         {/* Logo */}
@@ -70,7 +62,6 @@ const Navbar = () => {
               <span>Dashboard</span>
             </NavLink>
           </li>
-
 
 {/* Pages Dropdown */}
 <li className="nav-item dropdown">
@@ -153,17 +144,7 @@ const Navbar = () => {
             </NavLink>
           </li>
 
-          {/* AI Assistant */}
-          <li className="nav-item">
-            <NavLink 
-              to="/ai" 
-              className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              <FaRobot className="nav-icon" />
-              <span>AI Assistant</span>
-            </NavLink>
-          </li>
+          
 
           {/* User Menu */}
           <li className="nav-item dropdown user-menu">

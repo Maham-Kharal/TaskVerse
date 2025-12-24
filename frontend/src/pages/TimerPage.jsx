@@ -328,18 +328,7 @@ const TimerPage = () => {
           </div>
         </div>
         
-        <div className="ai-assistant" style={{ background: 'linear-gradient(135deg, #C3E5AE 0%, #96CEB4 100%)' }}>
-          <h2>⏱️ Timer AI Assistant</h2>
-          <p>"Need help with time management strategies or productivity techniques? I can suggest optimal work/break ratios based on your tasks!"</p>
-          <div className="ai-quick-questions">
-            <button className="ai-quick-btn">Best timer for deep work</button>
-            <button className="ai-quick-btn">Beat procrastination</button>
-            <button className="ai-quick-btn">Focus music suggestions</button>
-          </div>
-          <button className="ai-button" style={{ background: '#FF6B6B' }}>
-            Ask Timer AI
-          </button>
-        </div>
+        
       </div>
     </div>
   );

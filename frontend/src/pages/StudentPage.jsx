@@ -484,19 +484,7 @@ const StudentPage = () => {
           </div>
         </div>
         
-        {/* AI Assistant */}
-        <div className="ai-assistant" style={{ background: 'linear-gradient(135deg, #FF9A9E 0%, #FAD0C4 100%)' }}>
-          <h2>🧠 Student AI Assistant</h2>
-          <p>"Struggling with a difficult concept? Need study tips or help planning your revision schedule? I'm here to help you ace your exams!"</p>
-          <div className="ai-quick-questions">
-            <button className="ai-quick-btn">Explain calculus concepts</button>
-            <button className="ai-quick-btn">Create study schedule</button>
-            <button className="ai-quick-btn">Exam preparation tips</button>
-          </div>
-          <button className="ai-button" style={{ background: '#FF6B6B' }}>
-            Ask Student AI
-          </button>
-        </div>
+        
       </div>
     </div>
   );

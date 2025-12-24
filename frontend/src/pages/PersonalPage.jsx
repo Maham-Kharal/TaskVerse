@@ -478,20 +478,7 @@ const PersonalPage = () => {
           </div>
         </div>
         
-        {/* AI Assistant */}
-        <div className="ai-assistant personal-ai">
-          <h2>🌟 Personal AI Assistant</h2>
-          <p>"Need mindfulness techniques, goal setting strategies, or personal growth advice? I'm here to support your journey!"</p>
-          <div className="ai-quick-questions">
-            <button className="ai-quick-btn">Mindfulness tips</button>
-            <button className="ai-quick-btn">Goal setting</button>
-            <button className="ai-quick-btn">Self-care ideas</button>
-          </div>
-          <div className="ai-chat-input">
-            <input type="text" placeholder="Ask your personal assistant..." />
-            <button className="ai-send-btn">Ask</button>
-          </div>
-        </div>
+        
       </div>
     </div>
   );

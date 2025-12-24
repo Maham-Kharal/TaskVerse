@@ -28,7 +28,7 @@
 
 .page-description {
   font-size: 1.1rem;
-  color: #666;
+  color: #ca9090;
   max-width: 800px;
   margin: 0 auto 30px;
   line-height: 1.6;
@@ -119,76 +119,6 @@
 .tool-button:hover {
   transform: translateY(-2px);
   box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-}
-
-/* ==============================================
-   AI ASSISTANT (COMMON FOR ALL PAGES)
-   ============================================== */
-
-.ai-assistant {
-  border-radius: 20px;
-  padding: 30px;
-  color: white;
-  margin-top: 50px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-  animation: slideUp 0.5s ease;
-}
-
-.ai-assistant h2 {
-  font-size: 1.8rem;
-  margin-bottom: 15px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.ai-assistant p {
-  font-size: 1.1rem;
-  margin-bottom: 25px;
-  line-height: 1.6;
-  opacity: 0.95;
-}
-
-.ai-quick-questions {
-  display: flex;
-  gap: 15px;
-  margin: 25px 0;
-  flex-wrap: wrap;
-}
-
-.ai-quick-btn {
-  background: rgba(255, 255, 255, 0.2);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  color: white;
-  padding: 12px 20px;
-  border-radius: 25px;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  font-size: 0.95rem;
-  backdrop-filter: blur(10px);
-}
-
-.ai-quick-btn:hover {
-  background: rgba(255, 255, 255, 0.3);
-  transform: translateY(-2px);
-}
-
-.ai-button {
-  background: white;
-  border: none;
-  padding: 14px 35px;
-  border-radius: 25px;
-  font-weight: 600;
-  cursor: pointer;
-  margin-top: 15px;
-  font-size: 1rem;
-  transition: all 0.3s ease;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-}
-
-.ai-button:hover {
-  transform: scale(1.05);
-  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
 }
 
 /* ==============================================
@@ -311,7 +241,7 @@
    ============================================== */
 
 .student-theme {
-  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  background: linear-gradient(135deg, #618ac9 0%, #272c36 100%);
 }
 
 .student-theme .page-header h1 {

@@ -476,22 +476,11 @@ const FitnessPage = () => {
           </div>
         </div>
         
-        {/* AI Assistant */}
-        <div className="ai-assistant fitness-ai">
-          <h2>🏋️ Fitness AI Assistant</h2>
-          <p>"Need workout recommendations, nutrition advice, or recovery techniques? I'm your personal fitness coach!"</p>
-          <div className="ai-quick-questions">
-            <button className="ai-quick-btn">Workout plans</button>
-            <button className="ai-quick-btn">Healthy recipes</button>
-            <button className="ai-quick-btn">Recovery tips</button>
-          </div>
-          <div className="ai-chat-input">
-            <input type="text" placeholder="Ask your fitness assistant..." />
-            <button className="ai-send-btn">Ask</button>
-          </div>
+        
+        
         </div>
       </div>
-    </div>
+    
   );
 };
 

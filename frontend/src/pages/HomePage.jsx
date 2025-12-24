@@ -535,22 +535,11 @@ const HomePage = () => {
           </div>
         </div>
         
-        {/* AI Assistant */}
-        <div className="ai-assistant home-ai">
-          <h2>🏡 Home AI Assistant</h2>
-          <p>"Need recipe ideas, cleaning hacks, or home organization tips? I'm your virtual home helper ready to assist!"</p>
-          <div className="ai-quick-questions">
-            <button className="ai-quick-btn">Quick dinner recipes</button>
-            <button className="ai-quick-btn">Cleaning shortcuts</button>
-            <button className="ai-quick-btn">Home organization</button>
-          </div>
-          <div className="ai-chat-input">
-            <input type="text" placeholder="Ask your home assistant..." />
-            <button className="ai-send-btn">Ask</button>
-          </div>
+        
+        
         </div>
       </div>
-    </div>
+    
   );
 };
 

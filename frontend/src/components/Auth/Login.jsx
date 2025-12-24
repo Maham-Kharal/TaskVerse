@@ -34,9 +34,17 @@ const Login = () => {
         throw new Error(data.message || 'Login failed');
       }
 
-      // Store token and user data
-      localStorage.setItem('token', data.token);
-      localStorage.setItem('user', JSON.stringify(data.user));
+      // ✅ Save correct data from backend response
+localStorage.setItem('token', data.data.token);
+localStorage.setItem('user', JSON.stringify({
+  _id: data.data._id,
+  name: data.data.name,
+  email: data.data.email
+}));
+
+// ✅ Redirect after saving
+window.location.href = '/';
+
 
       // Force hard redirect
       setTimeout(() => {
