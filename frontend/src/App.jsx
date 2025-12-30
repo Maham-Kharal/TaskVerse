@@ -11,6 +11,12 @@ import FitnessPage from './pages/FitnessPage';
 import TimerPage from './pages/TimerPage';
 import Login from './components/Auth/Login';
 import Register from './components/Auth/Register';
+import Profile from './pages/Profile';
+
+
+
+
+
 
 function App() {
   // Auto-set demo token if no token exists (for submission demo)
@@ -48,6 +54,8 @@ function App() {
             <Route path="/fitness" element={<FitnessPage />} />
             <Route path="/timer" element={<TimerPage />} />
             <Route path="*" element={<Dashboard />} />
+            <Route path="/profile" element={<Profile />} />
+            
           </Routes>
         </main>
       </div>

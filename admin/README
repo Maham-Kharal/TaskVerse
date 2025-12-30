@@ -1,0 +1,280 @@
+# TaskVerse - Business Tools Application
+
+## 📋 Overview
+TaskVerse is a comprehensive business management web application built with the MERN stack (MongoDB, Express, React, Node.js). It provides a suite of tools for managing business tasks, meetings, projects, and expenses in one centralized platform.
+
+## 🚀 Features
+
+### ✅ Task Management
+- Create, edit, and delete tasks
+- Mark tasks as complete/incomplete
+- Categorize tasks by priority
+- Set deadlines for tasks
+
+### 📅 Meeting Planner
+- Schedule meetings with date and time
+- Add attendees and agenda
+- Track meeting status
+- View upcoming meetings
+
+### 📊 Project Tracker
+- Create and manage projects
+- Track project progress with visual progress bars
+- Set deadlines and assign clients
+- Mark projects as complete
+
+### 💰 Expense Tracker
+- Record business expenses
+- Categorize expenses (office, travel, marketing, etc.)
+- View total expenses
+- Track expense history
+
+## 🛠️ Technologies Used
+
+### Frontend
+- **React.js** - UI framework
+- **React Icons** - Icon library
+- **CSS3** - Styling
+- **React Router** - Navigation
+
+### Backend
+- **Node.js** - Runtime environment
+- **Express.js** - Web framework
+- **MongoDB** - Database
+- **Mongoose** - ODM for MongoDB
+
+### Development Tools
+- **Git** - Version control
+- **ESLint** - Code linting
+- **Webpack** - Module bundler
+
+## 📁 Project Structure
+
+```
+TaskVerse/
+├── frontend/
+│   ├── src/
+│   │   ├── pages/
+│   │   │   └── BusinessPage.jsx
+│   │   ├── components/
+│   │   ├── services/
+│   │   │   └── api.js
+│   │   └── App.jsx
+│   ├── public/
+│   └── package.json
+├── backend/
+│   ├── models/
+│   ├── routes/
+│   ├── controllers/
+│   └── server.js
+└── README.md
+```
+
+## 🚀 Installation & Setup
+
+### Prerequisites
+- Node.js (v14 or higher)
+- MongoDB
+- Git
+
+### Step 1: Clone the Repository
+```bash
+git clone https://github.com/Maham-Kharal/TaskVerse.git
+cd TaskVerse
+```
+
+### Step 2: Backend Setup
+```bash
+cd backend
+npm install
+```
+
+Create a `.env` file in the backend directory:
+```env
+MONGODB_URI=your_mongodb_connection_string
+PORT=5000
+JWT_SECRET=your_jwt_secret
+```
+
+Start the backend server:
+```bash
+npm start
+# or for development
+npm run dev
+```
+
+### Step 3: Frontend Setup
+```bash
+cd frontend
+npm install
+```
+
+Start the frontend development server:
+```bash
+npm start
+```
+
+## 🌐 API Endpoints
+
+### Tasks
+- `GET /api/tasks` - Get all tasks
+- `POST /api/tasks` - Create a new task
+- `PUT /api/tasks/:id` - Update a task
+- `DELETE /api/tasks/:id` - Delete a task
+
+### Tools (Business Tools)
+- `GET /api/tools/page/:pageType` - Get tools by page
+- `POST /api/tools` - Create a new tool
+- `PUT /api/tools/:id` - Update a tool
+
+## 🎨 UI Components
+
+### BusinessPage Components
+1. **Task Manager** - Manage daily business tasks
+2. **Meeting Planner** - Schedule and track meetings
+3. **Project Tracker** - Monitor project progress
+4. **Expense Tracker** - Record and categorize expenses
+
+### Stats Overview
+- Total tasks count
+- Upcoming meetings
+- Active projects
+- Total expenses
+
+## 🔧 Key Functions
+
+### Task Management
+```javascript
+handleCreateTask() - Create new tasks
+handleTaskToggle() - Mark tasks complete/incomplete
+handleDeleteTask() - Remove tasks
+```
+
+### Meeting Management
+```javascript
+handleCreateMeeting() - Schedule meetings
+handleDeleteMeeting() - Remove meetings
+```
+
+### Project Management
+```javascript
+handleCreateProject() - Create projects
+handleUpdateProjectProgress() - Update project status
+handleDeleteProject() - Remove projects
+```
+
+### Expense Management
+```javascript
+handleCreateExpense() - Add expenses
+handleDeleteExpense() - Remove expenses
+```
+
+## 📊 Data Models
+
+### Task Model
+```javascript
+{
+  title: String,
+  description: String,
+  category: String,
+  priority: String,
+  completed: Boolean,
+  deadline: Date
+}
+```
+
+### Tool Model (for business tools)
+```javascript
+{
+  pageType: String,
+  toolType: String,
+  title: String,
+  description: String,
+  data: Object // Contains meetings, projects, expenses
+}
+```
+
+## 🎯 Usage Guide
+
+### Adding a Task
+1. Navigate to Task Manager
+2. Type task in input field
+3. Click "+" button or press Enter
+
+### Scheduling a Meeting
+1. Go to Meeting Planner
+2. Fill in meeting details
+3. Click "Schedule Meeting"
+
+### Creating a Project
+1. Navigate to Project Tracker
+2. Enter project details
+3. Click "Create Project"
+
+### Recording Expenses
+1. Go to Expense Tracker
+2. Enter expense details
+3. Click "Add Expense"
+
+## 🐛 Troubleshooting
+
+### Common Issues
+1. **Connection to MongoDB failed**
+   - Check if MongoDB is running
+   - Verify connection string in .env file
+
+2. **Frontend not connecting to backend**
+   - Ensure backend is running on correct port
+   - Check proxy settings in package.json
+
+3. **API calls failing**
+   - Verify endpoint URLs
+   - Check CORS configuration
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Commit your changes
+4. Push to the branch
+5. Open a Pull Request
+
+### Contribution Guidelines
+- Follow existing code style
+- Add comments for complex logic
+- Update documentation as needed
+- Write meaningful commit messages
+
+## 📝 License
+This project is licensed under the MIT License - see the LICENSE file for details.
+
+## 👏 Acknowledgments
+- React Icons for icon library
+- MongoDB for database
+- All contributors who have helped shape this project
+
+## 📞 Contact
+**Developer:** Maham Kharal  
+**GitHub:** [@Maham-Kharal](https://github.com/Maham-Kharal)  
+**Project Link:** [https://github.com/Maham-Kharal/TaskVerse](https://github.com/Maham-Kharal/TaskVerse)
+
+---
+
+## 🎉 Getting Started Video
+[Link to demo video will be added here]
+
+## 📈 Future Enhancements
+- [ ] User authentication
+- [ ] Team collaboration features
+- [ ] Advanced reporting
+- [ ] Mobile app version
+- [ ] Email notifications
+- [ ] Calendar integration
+
+---
+
+⭐ **Star this repository if you find it useful!** ⭐
+
+<hr>
+
+*Last updated: December 2025*

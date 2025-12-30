@@ -319,7 +319,7 @@ useEffect(() => {
       <div className="page-content">
         {/* Header */}
         <div className="dashboard-header">
-          <h1>📋 TaskVerse Pro Dashboard</h1>
+          <h1>📋 TaskVerse Dashboard</h1>
           <p className="dashboard-subtitle">
             Welcome back! Here's your productivity overview across all categories.
           </p>
@@ -328,7 +328,7 @@ useEffect(() => {
         {/* Stats Cards */}
         <div className="stats-grid">
           <div className="stat-card">
-            <div className="stat-icon" style={{ color: '#667eea' }}>
+            <div className="stat-icon" style={{ color: '#ef95e5ff' }}>
               <FaTasks />
             </div>
             <div className="stat-content">
@@ -375,7 +375,7 @@ useEffect(() => {
         {/* Timer Stats */}
         <div className="timer-stats-card">
           <div className="timer-stats-header">
-            <FaClock className="timer-icon" style={{ color: '#673AB7' }} />
+            <FaClock className="timer-icon" style={{ color: '#6845a4ff' }} />
             <div>
               <h3>Focus Timer Stats</h3>
               <p>Your productivity sessions</p>
@@ -407,7 +407,7 @@ useEffect(() => {
           <h2>⚡ Quick Actions</h2>
           <div className="actions-grid">
             <Link to="/timer" className="action-card">
-              <FaClock className="action-icon" style={{ color: '#673AB7' }} />
+              <FaClock className="action-icon" style={{ color: '#7a5dacff' }} />
               <h3>Start Timer</h3>
               <p>Focus on your current task</p>
             </Link>

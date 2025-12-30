@@ -73,88 +73,105 @@ const PersonalPage = () => {
   };
 
   const handleCreateMoodTool = async (e) => {
-    e.preventDefault();
-    if (!newMood.mood.trim()) return;
-    
-    try {
-      const existingTool = tools.find(t => t.toolType === 'moodTracker');
-      if (existingTool) {
-        const updatedData = {
-          ...existingTool.data,
-          moods: [...(existingTool.data.moods || []), { ...newMood, id: Date.now() }]
-        };
-        await updateTool(existingTool._id, { data: updatedData });
-      } else {
-        await createTool({
-          pageType: 'personal',
-          toolType: 'moodTracker',
-          data: {
-            moods: [{ ...newMood, id: Date.now() }]
-          }
-        });
-      }
-      setNewMood({ mood: '', date: new Date().toISOString().split('T')[0], notes: '' });
-      loadTools();
-    } catch (error) {
-      console.error('Error creating mood tool:', error);
+  e.preventDefault();
+  if (!newMood.mood.trim()) return;
+
+  try {
+    const existingTool = tools.find(t => t.toolType === 'moodTracker');
+
+    if (existingTool) {
+      const updatedData = {
+        ...existingTool.data,
+        moods: [...(existingTool.data.moods || []), { ...newMood, id: Date.now() }]
+      };
+      await updateTool(existingTool._id, { data: updatedData });
+    } else {
+      await createTool({
+        title: 'Mood Tracker',           // ✅ REQUIRED
+        pageType: 'personal',
+        toolType: 'moodTracker',
+        description: 'Track your daily mood',
+        data: {
+          moods: [{ ...newMood, id: Date.now() }]
+        }
+      });
     }
-  };
+
+    setNewMood({ mood: '', date: new Date().toISOString().split('T')[0], notes: '' });
+    loadTools();
+  } catch (error) {
+    console.error('Error creating mood tool:', error);
+  }
+};
+
 
   const handleCreateJournalTool = async (e) => {
-    e.preventDefault();
-    if (!newJournal.entry.trim()) return;
-    
-    try {
-      const existingTool = tools.find(t => t.toolType === 'smallJournal');
-      if (existingTool) {
-        const updatedData = {
-          ...existingTool.data,
-          entries: [...(existingTool.data.entries || []), { ...newJournal, id: Date.now() }]
-        };
-        await updateTool(existingTool._id, { data: updatedData });
-      } else {
-        await createTool({
-          pageType: 'personal',
-          toolType: 'smallJournal',
-          data: {
-            entries: [{ ...newJournal, id: Date.now() }]
-          }
-        });
-      }
-      setNewJournal({ entry: '', date: new Date().toISOString().split('T')[0], title: '' });
-      loadTools();
-    } catch (error) {
-      console.error('Error creating journal tool:', error);
+  e.preventDefault();
+  if (!newJournal.entry.trim()) return;
+
+  try {
+    const existingTool = tools.find(t => t.toolType === 'smallJournal');
+
+    if (existingTool) {
+      const updatedData = {
+        ...existingTool.data,
+        entries: [...(existingTool.data.entries || []), { ...newJournal, id: Date.now() }]
+      };
+      await updateTool(existingTool._id, { data: updatedData });
+    } else {
+      await createTool({
+        title: 'Daily Journal',           // ✅ REQUIRED
+        pageType: 'personal',
+        toolType: 'smallJournal',
+        description: 'Write your daily thoughts',
+        data: {
+          entries: [{ ...newJournal, id: Date.now() }]
+        }
+      });
     }
-  };
+
+    setNewJournal({ entry: '', date: new Date().toISOString().split('T')[0], title: '' });
+    loadTools();
+  } catch (error) {
+    console.error('Error creating journal tool:', error);
+  }
+};
+
 
   const handleCreateVisionTool = async (e) => {
-    e.preventDefault();
-    if (!newVision.goal.trim()) return;
-    
-    try {
-      const existingTool = tools.find(t => t.toolType === 'visionBoard');
-      if (existingTool) {
-        const updatedData = {
-          ...existingTool.data,
-          visions: [...(existingTool.data.visions || []), { ...newVision, id: Date.now() }]
-        };
-        await updateTool(existingTool._id, { data: updatedData });
-      } else {
-        await createTool({
-          pageType: 'personal',
-          toolType: 'visionBoard',
-          data: {
-            visions: [{ ...newVision, id: Date.now() }]
-          }
-        });
-      }
-      setNewVision({ goal: '', timeline: '', progress: 0 });
-      loadTools();
-    } catch (error) {
-      console.error('Error creating vision tool:', error);
+  e.preventDefault();
+  if (!newVision.goal.trim()) return;
+
+  try {
+    const existingTool = tools.find(t => t.toolType === 'visionBoard');
+
+    if (existingTool) {
+      const updatedData = {
+        ...existingTool.data,
+        visions: [...(existingTool.data.visions || []), { ...newVision, id: Date.now() }]
+      };
+      await updateTool(existingTool._id, { data: updatedData });
+    } else {
+      await createTool({
+        title: 'Vision Board',            // ✅ REQUIRED
+        pageType: 'personal',
+        toolType: 'visionBoard',
+        description: 'Plan and visualize your goals',
+        data: {
+          visions: [{ ...newVision, id: Date.now() }]
+        }
+      });
     }
-  };
+
+    setNewVision({ goal: '', timeline: '', progress: 0 });
+    loadTools();
+  } catch (error) {
+    console.error('Error creating vision tool:', error);
+  }
+};
+
+        
+      
 
   const handleTaskToggle = async (taskId, completed) => {
     try {

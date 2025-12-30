@@ -9,52 +9,66 @@ const TimerPage = () => {
   const [customMinutes, setCustomMinutes] = useState(25);
   const [completedSessions, setCompletedSessions] = useState(0);
   const [timerHistory, setTimerHistory] = useState([]);
+  const [notificationSent, setNotificationSent] = useState(false);
   
   const timerRef = useRef(null);
+  const notificationRef = useRef(null);
   
-  // FIXED: Use useMemo to prevent recreating the array on every render
   const timerPresets = useMemo(() => [
     { name: 'Pomodoro', minutes: 25, color: '#FF6B6B', icon: '🍅', description: '25 min work, 5 min break' },
     { name: 'Short Break', minutes: 5, color: '#4ECDC4', icon: '☕', description: 'Quick rest break' },
     { name: 'Long Break', minutes: 15, color: '#45B7D1', icon: '🌴', description: 'Extended rest break' },
     { name: 'Focus Session', minutes: 50, color: '#96CEB4', icon: '🎯', description: 'Deep work session' },
-  ], []); // Empty dependency array means it only creates once
+  ], []);
 
-  // FIXED: Using useCallback with timerPresets in dependency array
   const handleTimerCompletion = useCallback(() => {
-    // Trigger notification
-    if (Notification.permission === 'granted') {
-      new Notification('Timer Completed!', {
-        body: 'Great job! Time for a break.',
-        icon: '/timer-icon.png'
-      });
+    // Only trigger notification once
+    if (!notificationSent) {
+      // Trigger notification
+      if (Notification.permission === 'granted') {
+        notificationRef.current = new Notification('Timer Completed!', {
+          body: 'Great job! Time for a break.',
+          icon: '/timer-icon.png',
+          requireInteraction: false // Allow notification to auto-close
+        });
+        
+        // Auto-close notification after 5 seconds
+        setTimeout(() => {
+          if (notificationRef.current) {
+            notificationRef.current.close();
+          }
+        }, 5000);
+      }
+      
+      // Vibration API - only once
+      if ('vibrate' in navigator) {
+        navigator.vibrate([200, 100, 200, 100, 200]); // Pattern instead of continuous
+      }
+      
+      setNotificationSent(true);
+      
+      // Add to history
+      const selectedPreset = timerPresets.find(p => p.name.toLowerCase().includes(timerType)) || timerPresets[0];
+      const historyEntry = {
+        id: Date.now(),
+        type: selectedPreset.name,
+        duration: selectedPreset.minutes,
+        completedAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        date: new Date().toLocaleDateString()
+      };
+      
+      setTimerHistory(prev => [historyEntry, ...prev.slice(0, 9)]);
+      
+      // Update completed sessions for pomodoro
+      if (timerType === 'pomodoro') {
+        setCompletedSessions(prev => prev + 1);
+      }
     }
-    
-    // Vibration API
-    if ('vibrate' in navigator) {
-      navigator.vibrate([200, 100, 200]);
-    }
-    
-    // Add to history
-    const selectedPreset = timerPresets.find(p => p.name.toLowerCase().includes(timerType)) || timerPresets[0];
-    const historyEntry = {
-      id: Date.now(),
-      type: selectedPreset.name,
-      duration: selectedPreset.minutes,
-      completedAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-      date: new Date().toLocaleDateString()
-    };
-    
-    setTimerHistory([historyEntry, ...timerHistory.slice(0, 9)]); // Keep last 10 entries
-    
-    // Update completed sessions for pomodoro
-    if (timerType === 'pomodoro') {
-      setCompletedSessions(prev => prev + 1);
-    }
-  }, [timerType, timerPresets, timerHistory, setTimerHistory, setCompletedSessions]);
-  
+  }, [timerType, timerPresets, notificationSent]);
+
   useEffect(() => {
     if (isActive && time > 0) {
+      setNotificationSent(false); // Reset notification flag when timer starts
       timerRef.current = setInterval(() => {
         setTime((prevTime) => prevTime - 1);
       }, 1000);
@@ -64,8 +78,19 @@ const TimerPage = () => {
       handleTimerCompletion();
     }
     
-    return () => clearInterval(timerRef.current);
-  }, [isActive, time, timerType, handleTimerCompletion]); // FIXED: Added handleTimerCompletion to dependencies
+    return () => {
+      clearInterval(timerRef.current);
+    };
+  }, [isActive, time, handleTimerCompletion]);
+
+  useEffect(() => {
+    // Cleanup notification when component unmounts
+    return () => {
+      if (notificationRef.current) {
+        notificationRef.current.close();
+      }
+    };
+  }, []);
   
   const formatTime = (seconds) => {
     const mins = Math.floor(seconds / 60);
@@ -85,14 +110,17 @@ const TimerPage = () => {
   const resetTimer = () => {
     setIsActive(false);
     clearInterval(timerRef.current);
+    setNotificationSent(false);
     const selectedPreset = timerPresets.find(p => p.name.toLowerCase().includes(timerType));
-    setTime(selectedPreset ? selectedPreset.minutes * 60 : customMinutes * 60);
+    const initialTime = timerType === 'custom' ? customMinutes * 60 : (selectedPreset ? selectedPreset.minutes * 60 : 25 * 60);
+    setTime(initialTime);
   };
   
   const selectPreset = (preset) => {
     setTimerType(preset.name.toLowerCase());
     setTime(preset.minutes * 60);
     setIsActive(false);
+    setNotificationSent(false);
     clearInterval(timerRef.current);
   };
   
@@ -100,6 +128,7 @@ const TimerPage = () => {
     setTimerType('custom');
     setTime(customMinutes * 60);
     setIsActive(false);
+    setNotificationSent(false);
     clearInterval(timerRef.current);
   };
   
@@ -117,10 +146,17 @@ const TimerPage = () => {
     }
   };
   
-  // Calculate progress percentage
-  const selectedPreset = timerPresets.find(p => p.name.toLowerCase().includes(timerType)) || timerPresets[0];
-  const totalSeconds = selectedPreset.minutes * 60;
-  const progress = ((totalSeconds - time) / totalSeconds) * 100;
+  // Calculate progress percentage - FIXED: Always start from 0 and go to 100%
+  let totalSeconds;
+  if (timerType === 'custom') {
+    totalSeconds = customMinutes * 60;
+  } else {
+    const selectedPreset = timerPresets.find(p => p.name.toLowerCase().includes(timerType)) || timerPresets[0];
+    totalSeconds = selectedPreset.minutes * 60;
+  }
+  
+  const progress = time === 0 ? 100 : ((totalSeconds - time) / totalSeconds) * 100;
+  const strokeDashoffset = 283 - (283 * progress) / 100;
   
   const isLongBreakTime = completedSessions > 0 && completedSessions % 4 === 0;
   
@@ -153,18 +189,22 @@ const TimerPage = () => {
                     cy="50"
                     r="45"
                     fill="none"
-                    stroke={selectedPreset.color}
+                    stroke={timerType === 'custom' ? '#667eea' : (timerPresets.find(p => p.name.toLowerCase().includes(timerType))?.color || '#FF6B6B')}
                     strokeWidth="8"
                     strokeLinecap="round"
                     strokeDasharray="283"
-                    strokeDashoffset={283 - (283 * progress) / 100}
+                    strokeDashoffset={strokeDashoffset}
                     transform="rotate(-90 50 50)"
                   />
                 </svg>
                 <div className="timer-text">
                   <span className="timer-time">{formatTime(time)}</span>
-                  <span className="timer-label">{selectedPreset.name}</span>
-                  <span className="timer-description">{selectedPreset.description}</span>
+                  <span className="timer-label">
+                    {timerType === 'custom' ? 'Custom Timer' : timerPresets.find(p => p.name.toLowerCase().includes(timerType))?.name || 'Pomodoro'}
+                  </span>
+                  <span className="timer-description">
+                    {timerType === 'custom' ? `${customMinutes} min custom session` : timerPresets.find(p => p.name.toLowerCase().includes(timerType))?.description || '25 min work, 5 min break'}
+                  </span>
                 </div>
               </div>
               
@@ -255,11 +295,15 @@ const TimerPage = () => {
                     min="1"
                     max="120"
                     value={customMinutes}
-                    onChange={(e) => setCustomMinutes(parseInt(e.target.value))}
-                    className="time-slider"
-                    style={{ 
-                      background: `linear-gradient(to right, #667eea 0%, #667eea ${(customMinutes / 120) * 100}%, #e0e0e0 ${(customMinutes / 120) * 100}%, #e0e0e0 100%)`
+                    onChange={(e) => {
+                      const value = parseInt(e.target.value);
+                      setCustomMinutes(value);
+                      // Update timer immediately if custom timer is active
+                      if (timerType === 'custom' && !isActive) {
+                        setTime(value * 60);
+                      }
                     }}
+                    className="time-slider"
                   />
                   <div className="slider-labels">
                     <span>1 min</span>
@@ -272,7 +316,6 @@ const TimerPage = () => {
                   <button 
                     className="set-custom-btn"
                     onClick={handleCustomTime}
-                    style={{ background: selectedPreset.color }}
                   >
                     <FaStopwatch /> Set Custom Timer
                   </button>
@@ -327,8 +370,6 @@ const TimerPage = () => {
             </div>
           </div>
         </div>
-        
-        
       </div>
     </div>
   );
